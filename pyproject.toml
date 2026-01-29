@@ -1,0 +1,38 @@
+[tool.poetry]
+name = "finalproject_vlasyuk_m25-555"
+version = "0.1.0"
+description = "ValutaTrade Hub console wallet simulator"
+authors = ["Qwellert <qwellert@example.com>"]
+readme = "README.md"
+packages = [{ include = "valutatrade_hub" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+prettytable = "^3.10.0"
+requests = "^2.32.3"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.6.9"
+
+[tool.poetry.scripts]
+project = "main:main"
+
+[tool.valutatrade]
+data_dir = "data"
+rates_ttl_seconds = 300
+default_base_currency = "USD"
+log_dir = "logs"
+log_level = "INFO"
+log_max_bytes = 1000000
+log_backup_count = 3
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
